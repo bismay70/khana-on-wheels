@@ -1,0 +1,76 @@
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\admin\add-grocery\page.tsx
+  Line 108: Missing "key" prop for element in iterator (react/jsx-key)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\admin\view-grocery\page.tsx
+  Line 49: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\admin\view-grocery\page.tsx:49:5
+  47 |     useEffect(()=>{
+  48 | if(editing){
+> 49 |     setImagePreview(editing.image)
+     |     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  50 | }
+  51 |     },[editing])
+  52 | (react-hooks/set-state-in-effect)
+  Line 67: Optional chain expressions can return undefined by design - using a non-null assertion is unsafe and wrong. (@typescript-eslint/no-non-null-asserted-optional-chain)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\api\admin\update-order-status\[orderId]\route.ts
+  Line 22: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\api\chat\messages\route.ts
+  Line 11: 'room' is never reassigned. Use 'const' instead. (prefer-const)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\login\page.tsx
+  Line 60: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`. (react/no-unescaped-entities)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\app\user\track-order\[orderId]\page.tsx
+  Line 92: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\AdminDashboardClient.tsx
+  Line 117: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 292: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\AdminOrderCard.tsx
+  Line 63: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 146: Optional chain expressions can return undefined by design - using a non-null assertion is unsafe and wrong. (@typescript-eslint/no-non-null-asserted-optional-chain)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\CategorySlider.tsx
+  Line 18: Prefer using the primitive `boolean` as a type name, rather than the upper-cased `Boolean`. (@typescript-eslint/no-wrapper-object-types)
+  Line 19: Prefer using the primitive `boolean` as a type name, rather than the upper-cased `Boolean`. (@typescript-eslint/no-wrapper-object-types)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\DeliveryBoyDashboard.tsx
+  Line 20: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 22: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 69: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 105: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 121: Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\DeliveryBoyDashboard.tsx:121:5
+  119 |   useEffect(() => {
+  120 |     fetchCurrentOrder()
+> 121 |     fetchAssignments()
+      |     ^^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  122 |   }, [userData])
+  123 |
+  124 | (react-hooks/set-state-in-effect)
+  Line 168: `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`. (react/no-unescaped-entities)
+  Line 201: Optional chain expressions can return undefined by design - using a non-null assertion is unsafe and wrong. (@typescript-eslint/no-non-null-asserted-optional-chain)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\GeoUpdater.tsx
+  Line 6: 'socket' is never reassigned. Use 'const' instead. (prefer-const)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\LiveMap.tsx
+  Line 53: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 54: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+  Line 65: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\UserDashboard.tsx
+  Line 19: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\components\UserOrderCard.tsx
+  Line 62: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\lib\emitEventHandler.ts
+  Line 4: Unexpected any. Specify a different type. (@typescript-eslint/no-explicit-any)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\models\order.model.ts
+  Line 38: Prefer using the primitive `boolean` as a type name, rather than the upper-cased `Boolean`. (@typescript-eslint/no-wrapper-object-types)
+C:\Users\samal\Downloads\1.snapcartFolder\1.snapcartFolder\client\src\models\user.model.ts
+  Line 23: Prefer using the primitive `boolean` as a type name, rather than the upper-cased `Boolean`. (@typescript-eslint/no-wrapper-object-types)

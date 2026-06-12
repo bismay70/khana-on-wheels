@@ -19,19 +19,23 @@ export default function RegisterForm({ previousStep }: propType) {
     const [showPassword, setShowPassword] = useState(false)
     const [agreeTerms, setAgreeTerms] = useState(false)
     const [loading, setLoading] = useState(false)
+    const [errorMsg, setErrorMsg] = useState<string | null>(null)
     const router = useRouter()
 
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault()
         setLoading(true)
+        setErrorMsg(null)
         try {
             await axios.post("/api/auth/register", {
                 name, email, password
             })
             router.push("/login")
             setLoading(false)
-        } catch (error) {
+        } catch (error: any) {
             console.log(error)
+            const msg = error.response?.data?.message || "Registration failed. Please try again."
+            setErrorMsg(msg)
             setLoading(false)
         }
     }
@@ -123,6 +127,12 @@ export default function RegisterForm({ previousStep }: propType) {
                                 <span className='text-sm text-gray-300'>I agree to the <a href="#" className="underline underline-offset-4 hover:text-white transition-colors">Terms & Conditions</a></span>
                             </label>
                         </div>
+
+                        {errorMsg && (
+                            <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-sm px-4 py-3 rounded-xl">
+                                {errorMsg}
+                            </div>
+                        )}
 
                         <button
                             disabled={!formValidation || loading}

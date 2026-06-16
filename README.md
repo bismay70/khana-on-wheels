@@ -1,6 +1,6 @@
-# SnapCart - Online Grocery Delivery Platform
+# khana-on-wheels - Online Grocery Delivery Platform
 
-A full-stack, real-time grocery delivery application built with modern web technologies. SnapCart connects users with grocery items, delivery partners, and admin managers in a seamless ecosystem.
+A full-stack, real-time grocery delivery application built with modern web technologies. khana-on-wheels connects users with grocery items, delivery partners, and admin managers in a seamless ecosystem.
 
 ## 📋 Table of Contents
 
@@ -25,7 +25,7 @@ A full-stack, real-time grocery delivery application built with modern web techn
 
 ## 📱 Project Overview
 
-SnapCart is a comprehensive platform for ordering groceries online with real-time delivery tracking. The application supports three distinct user roles:
+khana-on-wheels is a comprehensive platform for ordering groceries online with real-time delivery tracking. The application supports three distinct user roles:
 
 1. **Users**: Browse groceries, place orders, track deliveries, make payments
 2. **Delivery Boys**: Accept deliveries, update location in real-time, verify OTP, manage assignments
@@ -139,7 +139,7 @@ The platform uses real-time WebSocket communication for instant updates, integra
 ## 📁 Project Structure
 
 ```
-snapcart/
+khana-on-wheels/
 ├── client/                          # Next.js Frontend Application
 │   ├── src/
 │   │   ├── app/                    # Next.js App Router
@@ -213,7 +213,7 @@ snapcart/
 ### 1. Clone the Repository
 ```bash
 git clone <repository-url>
-cd snapcart
+cd khana-on-wheels
 ```
 
 ### 2. Install Client Dependencies

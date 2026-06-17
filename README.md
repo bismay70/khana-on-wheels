@@ -2,24 +2,6 @@
 
 A full-stack, real-time grocery delivery application built with modern web technologies. khana-on-wheels connects users with grocery items, delivery partners, and admin managers in a seamless ecosystem.
 
-## 📋 Table of Contents
-
-- [Project Overview](#project-overview)
-- [Tech Stack](#tech-stack)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation & Setup](#installation--setup)
-- [Environment Configuration](#environment-configuration)
-- [Running the Application](#running-the-application)
-- [API Routes](#api-routes)
-- [User Roles & Capabilities](#user-roles--capabilities)
-- [Database Models](#database-models)
-- [Key Features Explained](#key-features-explained)
-- [Development](#development)
-- [Deployment](#deployment)
-- [Contributing](#contributing)
 
 ---
 
@@ -41,19 +23,19 @@ The platform uses real-time WebSocket communication for instant updates, integra
   <table>
     <tr>
       <td align="center"><b>User Dashboard</b></td>
-      <td align="center"><b>Live Tracking Map</b></td>
+      <td align="center"><b>Login</b></td>
     </tr>
     <tr>
-      <td><img src="https://placehold.co/400x700/e2e8f0/1e293b?text=User+App+Screenshot" width="100%" alt="User Interface"/></td>
-      <td><img src="https://placehold.co/400x700/e2e8f0/1e293b?text=Live+Tracking+Map" width="100%" alt="Live Tracking"/></td>
+      <td><img src="client/public//ss4.png" width="100%" alt="User Interface"/></td>
+      <td><img src="client/public//ss3.png" width="100%" alt="Live Tracking"/></td>
     </tr>
     <tr>
       <td align="center"><b>Delivery Partner App</b></td>
       <td align="center"><b>Admin Dashboard</b></td>
     </tr>
     <tr>
-      <td><img src="https://placehold.co/400x700/e2e8f0/1e293b?text=Delivery+Boy+Screenshot" width="100%" alt="Delivery App"/></td>
-      <td><img src="https://placehold.co/400x700/e2e8f0/1e293b?text=Admin+Panel+Screenshot" width="100%" alt="Admin Dashboard"/></td>
+      <td><img src="client/public//ss2.png" width="100%" alt="Delivery App"/></td>
+      <td><img src="client/public/ss1.png" width="100%" alt="Admin Dashboard"/></td>
     </tr>
   </table>
 </div>

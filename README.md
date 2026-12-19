@@ -422,6 +422,6 @@ Replace local URL with Atlas SRV string and whitelist `0.0.0.0/0` in Network Acc
 
 <div align="center">
 
-Made with Next.js 16 · MongoDB · Socket.io · Tailwind CSS
+Made with 🫶 by bismay
 
 </div>

@@ -19,14 +19,16 @@
 
 <table>
   <tr>
-    <td width="33%"><img src="client/public/ss2.png" width="100%"/></td>
-    <td width="33%"><img src="client/public/ss3.png" width="100%"/></td>
-    <td width="33%"><img src="client/public/ss5.png" width="100%"/></td>
+    <td width="50%"><img src="client/public/ss2.png" width="100%"/></td>
+    <td width="50%"><img src="client/public/ss3.png" width="100%"/></td>
   </tr>
   <tr>
-    <td width="33%"><img src="client/public/ss6.png" width="100%"/></td>
-    <td width="33%"><img src="client/public/ss7.png" width="100%"/></td>
-    <td width="33%"><img src="client/public/ss8.png" width="100%"/></td>
+    <td width="50%"><img src="client/public/ss5.png" width="100%"/></td>
+    <td width="50%"><img src="client/public/ss6.png" width="100%"/></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="client/public/ss7.png" width="100%"/></td>
+    <td width="50%"><img src="client/public/ss8.png" width="100%"/></td>
   </tr>
 </table>
 
@@ -82,7 +84,7 @@ KwickKart connects customers, delivery partners, and store admins in a single re
        └────────────┘  └──────────────┘  └──────────────────────────┘
 ```
 
-### Request Flow
+### Request / Delivery Flow
 
 ```
 User places order
@@ -420,6 +422,6 @@ Replace local URL with Atlas SRV string and whitelist `0.0.0.0/0` in Network Acc
 
 <div align="center">
 
-Made with 🫶 by bismay
+Made with Next.js 16 · MongoDB · Socket.io · Tailwind CSS
 
 </div>

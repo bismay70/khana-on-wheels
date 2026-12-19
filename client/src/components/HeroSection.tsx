@@ -1,109 +1,192 @@
 'use client'
-import { Leaf, ShoppingBasket, Smartphone, Truck } from 'lucide-react'
 import { AnimatePresence } from 'motion/react'
-import React, { useEffect, useState } from 'react'
-import {motion} from "motion/react"
+import React, { useEffect, useRef, useState } from 'react'
+import { motion } from "motion/react"
 import Image from 'next/image'
+import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
 
-
-
-
-function HeroSection() {
- 
- 
-   const slides=[
-      {
+const slides = [
+  {
     id: 1,
-    icon: <Leaf className="w-20 h-20 sm:w-28 sm:h-28 text-green-400 drop-shadow-lg" />,
-    title: "Fresh Organic Groceries 🥦",
-    subtitle: "Farm-fresh fruits, vegetables, and daily essentials delivered to you.",
-    btnText: "Shop Now",
-   bg:"https://plus.unsplash.com/premium_photo-1663012860167-220d9d9c8aca?q=80&w=1740&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    badge: "FARM TO DOORSTEP",
+    headline: "Fresh groceries,\ndelivered in 10 mins.",
+    sub: "Handpicked produce, trusted local farms, and lightning-fast delivery — all in one place.",
+    cta: "Shop Now",
+    ctaHref: "#products",
+    bg: "https://plus.unsplash.com/premium_photo-1663012860167-220d9d9c8aca?q=80&w=1740&auto=format&fit=crop",
+    accent: "#4ade80",
   },
   {
     id: 2,
-    icon: <Truck className="w-20 h-20 sm:w-28 sm:h-28 text-yellow-400 drop-shadow-lg" />,
-    title: "Fast & Reliable Delivery 🚚",
-    subtitle: "We ensure your groceries reach your doorstep in no time.",
-    btnText: "Order Now",
-    bg:"https://images.unsplash.com/photo-1683553170878-049f180627b0?q=80&w=1450&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    badge: "GUARANTEED FRESHNESS",
+    headline: "Organic produce\nyou can trust.",
+    sub: "Every item is sourced fresh daily. No preservatives, no compromise.",
+    cta: "Explore Now",
+    ctaHref: "#products",
+    bg: "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=1740&auto=format&fit=crop",
+    accent: "#facc15",
   },
   {
     id: 3,
-    icon: <Smartphone className="w-20 h-20 sm:w-28 sm:h-28 text-blue-400 drop-shadow-lg" />,
-    title: "Shop Anytime, Anywhere 📱",
-    subtitle: "Easy and seamless online grocery shopping experience.",
-    btnText: "Get Started",
-   bg:"https://plus.unsplash.com/premium_photo-1663091378026-7bee6e1c7247?q=80&w=1742&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    badge: "10-MINUTE DELIVERY",
+    headline: "Your essentials,\nalways on time.",
+    sub: "Track your order live and get real-time updates as it reaches your door.",
+    cta: "Order Now",
+    ctaHref: "#products",
+    bg: "https://images.unsplash.com/photo-1683553170878-049f180627b0?q=80&w=1450&auto=format&fit=crop",
+    accent: "#60a5fa",
   },
+]
 
-    ] 
+function HeroSection() {
+  const [current, setCurrent] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null)
 
-    const [current,setCurrent]=useState(0)
-useEffect(()=>{
-const timer=setInterval(()=>{
-setCurrent((prev)=>(prev+1)%(slides.length))
-},4000)
-return ()=>clearInterval(timer)
-},[])
+  const startTimer = () => {
+    timerRef.current = setInterval(() => {
+      setCurrent((prev) => (prev + 1) % slides.length)
+    }, 5000)
+  }
+
+  useEffect(() => {
+    if (!paused) startTimer()
+    return () => { if (timerRef.current) clearInterval(timerRef.current) }
+  }, [paused])
+
+  const goTo = (index: number) => {
+    if (timerRef.current) clearInterval(timerRef.current)
+    setCurrent(index)
+    if (!paused) startTimer()
+  }
+
+  const slide = slides[current]
 
   return (
-    <div className='relative w-[98%] mx-auto mt-32 h-[80vh] rounded-3xl overflow-hidden shadow-2xl'>
-      <AnimatePresence mode='wait'>
-       <motion.div
-       key={current}
-       initial={{opacity:0}}
-       animate={{opacity:1}}
-       transition={{duration:0.8}}
-       exit={{opacity:0}}
-       className='absolute inset-0'
-       >
-<Image
-src={slides[current]?.bg}
-fill
-alt='slide'
-priority
-className='object-cover'
-/>
-<div className='absolute inset-0 bg-black/50 backdrop-blur-[1px]'/>
-       </motion.div>
+    <section
+      className="relative w-full mt-16 overflow-hidden"
+      style={{ minHeight: "92vh" }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Background images */}
+      <AnimatePresence mode="sync">
+        <motion.div
+          key={slide.id}
+          initial={{ opacity: 0, scale: 1.04 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1, ease: "easeInOut" }}
+          className="absolute inset-0"
+        >
+          <Image
+            src={slide.bg}
+            fill
+            alt="hero background"
+            priority
+            className="object-cover"
+            sizes="100vw"
+          />
+          {/* gradient overlay — left-heavy for text legibility, right keeps image visible */}
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-black/10" />
+          {/* subtle bottom fade */}
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/50 to-transparent" />
+        </motion.div>
       </AnimatePresence>
 
-<div className='absolute inset-0 flex items-center justify-center text-center text-white px-6'>
-<motion.div
-initial={{y:30,opacity:0}}
-animate={{y:0,opacity:1}}
-transition={{duration:0.6}}
-className='flex flex-col items-center justify-center gap-6 max-w-3xl'
->
-<div className='bg-white/10 backdrop-blur-md p-6 rounded-full shadow-lg'>{slides[current].icon}</div>
-<h1 className='text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight drop-shadow-lg'>{slides[current].title}</h1>
-<p className='text-lg sm:text-xl text-gray-200 max-w-2xl'>{slides[current].subtitle}</p>
-<motion.button
-whileHover={{scale:1.09}}
-whileTap={{scale:0.96}}
-transition={{duration:0.2}}
-className='mt-4 bg-white text-green-700 hover:bg-green-100 px-8 py-3 rounded-full font-semibold shadow-lg transition-all duration-300 flex items-center gap-2'
->
-    <ShoppingBasket className='w-5 h-5'/>
-    {slides[current].btnText}
-</motion.button>
-</motion.div>
-</div>
+      {/* Content */}
+      <div className="relative z-10 flex flex-col justify-center h-full min-h-[92vh] px-6 sm:px-12 md:px-20 max-w-4xl">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={slide.id + "-content"}
+            initial={{ opacity: 0, y: 32 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.55, ease: "easeOut" }}
+            className="flex flex-col gap-5"
+          >
+            {/* Badge */}
+            <span
+              className="inline-flex w-fit items-center gap-2 text-xs font-semibold tracking-[0.18em] uppercase px-4 py-1.5 rounded-full border"
+              style={{ color: slide.accent, borderColor: slide.accent + "60", background: slide.accent + "18" }}
+            >
+              <span className="w-1.5 h-1.5 rounded-full inline-block" style={{ background: slide.accent }} />
+              {slide.badge}
+            </span>
 
-<div className='absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3'>
-{slides.map((_,index)=>(
-    <button 
-    key={index}
-    className={`w-3 h-3 rounded-full transition-all ${
-              index === current ? "bg-white w-6" : "bg-white/50"
-            }`}
-    />
-))}
-</div>
+            {/* Headline */}
+            <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-white leading-[1.08] tracking-tight whitespace-pre-line drop-shadow-xl">
+              {slide.headline}
+            </h1>
 
+            {/* Subtitle */}
+            <p className="text-base sm:text-lg text-white/75 max-w-lg leading-relaxed">
+              {slide.sub}
+            </p>
 
-    </div>
+            {/* CTA buttons */}
+            <div className="flex flex-wrap gap-4 mt-2">
+              <Link href={slide.ctaHref}>
+                <motion.span
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm shadow-lg transition-all duration-200"
+                  style={{ background: slide.accent, color: "#0f1912" }}
+                >
+                  {slide.cta}
+                </motion.span>
+              </Link>
+              <Link href="#categories">
+                <motion.span
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.97 }}
+                  className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-semibold text-sm border border-white/40 text-white hover:bg-white/10 transition-all duration-200"
+                >
+                  Browse Categories
+                </motion.span>
+              </Link>
+            </div>
+
+            {/* Stats row */}
+            <div className="flex flex-wrap gap-6 mt-4">
+              {[
+                { label: "Products", value: "500+" },
+                { label: "Delivery", value: "10 min" },
+                { label: "Happy Customers", value: "50K+" },
+              ].map((s) => (
+                <div key={s.label} className="flex flex-col">
+                  <span className="text-xl font-extrabold text-white">{s.value}</span>
+                  <span className="text-xs text-white/55 tracking-wide uppercase">{s.label}</span>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Slide dots */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2.5">
+        {slides.map((s, i) => (
+          <button
+            key={i}
+            onClick={() => goTo(i)}
+            aria-label={`Slide ${i + 1}`}
+            className={`h-2 rounded-full transition-all duration-400 ${i === current ? "w-8 bg-white" : "w-2 bg-white/40"}`}
+          />
+        ))}
+      </div>
+
+      {/* Scroll hint */}
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-8 right-8 z-20 hidden md:flex flex-col items-center gap-1 text-white/50 text-xs tracking-widest"
+      >
+        <span>SCROLL</span>
+        <ChevronDown className="w-4 h-4" />
+      </motion.div>
+    </section>
   )
 }
 

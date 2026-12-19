@@ -12,7 +12,10 @@ const port=process.env.PORT || 5000
 
 const io=new Server(server,{
     cors:{
-        origin:process.env.NEXT_BASE_URL
+        origin: process.env.ALLOWED_ORIGINS
+            ? process.env.ALLOWED_ORIGINS.split(",").map(o => o.trim())
+            : [process.env.NEXT_BASE_URL || "http://localhost:3000"],
+        credentials: true
     }
 })
 
